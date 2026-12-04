@@ -39,10 +39,10 @@ The script performs the following steps in order:
    files for each of Python 3.10, 3.11, 3.12, and 3.13, producing a
    separate ``libyosys.cpython-3XX-*.so`` per version.
 
-4. **yosys-slang plugin** — clones
-   `povik/yosys-slang <https://github.com/povik/yosys-slang>`_, initialises
-   its bundled ``slang`` and ``fmt`` submodules, and builds ``slang.so`` via
-   CMake with ``-DBUILD_AS_PLUGIN=ON``.
+4. **slang front-end** — built in-tree as part of the yosys CMake build
+   (``-DYOSYS_WITHOUT_SLANG=OFF``). Yosys vendors povik's frontend under
+   ``frontends/slang``, so ``read_slang`` is a built-in command; there is no
+   separate ``slang.so`` plugin.
 
 5. **Boolector** — clones
    `Boolector/boolector <https://github.com/Boolector/boolector>`_ and
@@ -105,7 +105,7 @@ The unpacked release directory contains::
     share/
       yosys/
         plugins/
-          slang.so
+          eqy_combine.so …
         techlibs/
         …
     pyosys/
@@ -114,6 +114,5 @@ The unpacked release directory contains::
       libyosys.cpython-312-x86_64-linux-gnu.so
       libyosys.cpython-313-x86_64-linux-gnu.so
       yosys-abc
-      share/yosys/plugins/slang.so
     ivpm.yaml
     LICENSE

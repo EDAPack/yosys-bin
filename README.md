@@ -1,6 +1,6 @@
 # yosys-bin
 
-[Yosys](https://yosyshq.net/yosys/), the open RTL synthesis suite, as a portable pre-built package for [edapack](https://dvkit.org/edapack/). It includes multi-version Python bindings (`pyosys`), the `yosys-slang` SystemVerilog plugin and the Boolector SMT solver.
+[Yosys](https://yosyshq.net/yosys/), the open RTL synthesis suite, as a portable pre-built package for [edapack](https://dvkit.org/edapack/). It includes multi-version Python bindings (`pyosys`), the slang SystemVerilog front-end built in (`read_slang`, no plugin to load) and the Boolector SMT solver.
 
 **Documentation:** https://dvkit.org/edapack/yosys-bin/
 

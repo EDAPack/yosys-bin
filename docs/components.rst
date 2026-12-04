@@ -48,33 +48,29 @@ Basic usage::
     d.run_pass("synth -top my_top")
     d.run_pass("write_json netlist.json")
 
-yosys-slang Plugin
-------------------
+slang SystemVerilog Front-End
+-----------------------------
 
 `yosys-slang <https://github.com/povik/yosys-slang>`_ is a Yosys frontend
-plugin that uses the `slang <https://sv-lang.com/>`_ SystemVerilog compiler
-library to elaborate SystemVerilog designs.  It provides the ``read_slang``
-Yosys command, which supports a broader subset of the SystemVerilog standard
-than the built-in ``read_verilog -sv`` parser.
+that uses the `slang <https://sv-lang.com/>`_ SystemVerilog compiler library
+to elaborate SystemVerilog designs.  It provides the ``read_slang`` Yosys
+command, which supports a broader subset of the SystemVerilog standard than
+the ``read_verilog -sv`` parser.
 
-The plugin is installed as::
+Since Yosys 0.67 the frontend is vendored in the Yosys tree
+(``frontends/slang``) and yosys-bin builds it in, so ``read_slang`` is a
+built-in command.  There is no ``slang.so`` to load; ``plugin -i slang``
+fails with "cannot open shared object file" and is not needed.  Scripts that
+must also run on an older Yosys can guard the load::
 
-    share/yosys/plugins/slang.so
-    pyosys/share/yosys/plugins/slang.so   (for pip-installed paths)
-
-Loading the plugin::
-
-    # On the command line
-    yosys -m slang
-
-    # Inside a .ys script
-    plugin -i slang
+    # Inside a .ys / Tcl script
+    if { [info commands read_slang] eq "" } { plugin -i slang }
     read_slang top.sv
     synth -top top
     write_json netlist.json
 
-The plugin is built from source during the yosys-bin CI run.  It statically
-links ``slang`` and ``{fmt}`` so it has no additional runtime dependencies.
+The vendored frontend statically links ``slang`` and ``{fmt}`` so it has no
+additional runtime dependencies.
 
 Boolector SMT Solver
 --------------------

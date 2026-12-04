@@ -16,8 +16,8 @@ several other libraries. yosys-bin provides ready-to-use binaries that:
   Debian 12+, Fedora 37+, …).
 * Include multi-version Python bindings (``pyosys``) compiled for Python
   3.10 – 3.13, selectable at runtime without rebuilding.
-* Bundle the ``yosys-slang`` plugin for SystemVerilog elaboration via
-  `LLVM/slang <https://sv-lang.com/>`_.
+* Build in the ``yosys-slang`` front-end (``read_slang``) for SystemVerilog
+  elaboration via `slang <https://sv-lang.com/>`_.
 * Include the `Boolector <https://boolector.github.io/>`_ SMT solver for
   use with Yosys formal verification flows.
 * Include `sby (SymbiYosys) <https://yosyshq.net/sby/>`_ for formal
@@ -37,8 +37,8 @@ Bundled components
      - Yosys Open Synthesis Suite binary and standard cell libraries
    * - ``pyosys``
      - Python 3.10–3.13 bindings for Yosys (``import pyosys``)
-   * - ``yosys-slang`` plugin
-     - SystemVerilog front-end plugin (``slang.so``) via ``read_slang``
+   * - ``yosys-slang`` front-end
+     - SystemVerilog front-end built into ``yosys`` (``read_slang``; no plugin)
    * - ``boolector``
      - Boolector SMT solver binary (used by ``write_smt2`` / ``smtbmc`` flows)
    * - ``sby`` (SymbiYosys)
